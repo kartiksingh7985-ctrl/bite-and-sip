@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bite & Sip Restaurant | Premium Indian Cuisine</title>
+    <meta name="description" content="Experience delicious Indian flavours served fresh at Bite & Sip Restaurant, a top-rated, budget-friendly family restaurant in Pandeypur, Varanasi.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* Home Specific Styles */
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.9)), url('assets/images/hero_bg.png') center/cover no-repeat;
+            padding: 0 var(--spacing-lg);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        .hero-title {
+            color: var(--clr-white);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            color: var(--clr-beige);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            background: rgba(42, 42, 42, 0.8);
+            backdrop-filter: blur(5px);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--clr-text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .badge-icon {
+            color: var(--clr-gold);
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xxl);
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-slow);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-decoration {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            border-top: 4px solid var(--clr-gold);
+            border-left: 4px solid var(--clr-gold);
+            z-index: -1;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.05rem;
+        }
+        
+        .feature-icon {
+            color: var(--clr-gold);
+            background: var(--clr-charcoal);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .service-card {
+            background-color: var(--clr-charcoal-light);
+            padding: var(--spacing-xl) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition-normal);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--clr-gold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* Menu Highlights */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .menu-item {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .menu-img-wrap {
+            position: relative;
+            padding-top: 70%; /* 4:3 Aspect Ratio approx */
+            overflow: hidden;
+        }
+
+        .menu-img-wrap img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .menu-item:hover .menu-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: var(--spacing-lg);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .menu-name {
+            font-size: 1.3rem;
+            color: var(--clr-charcoal);
+            margin: 0;
+        }
+
+        .menu-price {
+            font-family: var(--font-heading);
+            color: var(--clr-gold);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .menu-desc {
+            color: var(--clr-text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--clr-gold);
+            color: var(--clr-charcoal);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* Reviews Section */
+        .reviews-stats {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .stars {
+            color: var(--clr-gold);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .review-rating {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--clr-white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .review-card {
+            background-color: var(--clr-charcoal-light);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            position: relative;
+            border-left: 4px solid var(--clr-gold);
+            transition: var(--transition-normal);
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(42,42,42,0.8);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: var(--spacing-md);
+            font-size: 1.05rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--clr-charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            color: var(--clr-gold);
+            font-size: 1.2rem;
+            border: 2px solid var(--clr-gold);
+        }
+
+        .reviewer-info h5 {
+            margin: 0;
+            color: var(--clr-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+        
+        .google-verified {
+            font-size: 0.8rem;
+            color: #A0A0A0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .google-verified i {
+            color: #4285F4;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('assets/images/ambiance.png') center/cover fixed;
+            text-align: center;
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .trust-badges {
+                flex-direction: column;
+                align-items: center;
+                border-radius: var(--radius-sm);
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Bite & Sip</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Location</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Delicious Indian Flavours Served Fresh.</h1>
+            <p class="hero-subtitle">Experience Bite & Sip Restaurant — A top-rated, budget-friendly family restaurant in Pandeypur, Varanasi.</p>
+            
+            <div class="hero-actions">
+                <a href="menu.html" class="btn btn-primary"><i class="fas fa-shopping-bag" style="margin-right: 8px;"></i> Order Online</a>
+                <a href="contact.html" class="btn btn-outline"><i class="fas fa-calendar-alt" style="margin-right: 8px;"></i> Reserve a Table</a>
+            </div>
+
+            <div class="trust-badges fade-up">
+                <div class="badge-item">
+                    <i class="fas fa-star badge-icon"></i> 4.8/5 • 296+ Reviews
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-wallet badge-icon"></i> Affordable: ₹200–400
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-motorcycle badge-icon"></i> Dine-in • Delivery
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-light">
+        <div class="container grid-2 fade-up">
+            <div class="about-content">
+                <h4 class="text-gold">Our Story</h4>
+                <h2>A Local Favourite With Delicious Indian Food</h2>
+                <p>Located near Dudh Satti, Pandeypur, Bite & Sip Restaurant has quickly become a beloved destination for families and food lovers. We pride ourselves on offering authentic Indian flavours, crafted with fresh ingredients and traditional recipes.</p>
+                <p>Whether you're craving a robust curry, freshly baked naan, or looking for a cozy ambiance to unwind, our courteous staff ensures you have a memorable and budget-friendly experience.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <span>Fresh Ingredients</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <span>Fast Service</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                        <span>Cozy Ambiance</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-smile"></i></div>
+                        <span>Friendly Staff</span>
+                    </div>
+                </div>
+                
+                <a href="about.html" class="btn btn-outline" style="margin-top: var(--spacing-lg);">Discover More</a>
+            </div>
+            <div class="about-image">
+                <div class="about-decoration"></div>
+                <img src="assets/images/ambiance.png" alt="Bite & Sip Restaurant Ambiance">
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Modes Section -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="text-center">
+                <h4 class="text-gold">How We Serve</h4>
+                <h2>Convenience at Your Fingertips</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-utensils service-icon"></i>
+                    <h3 class="service-title">Dine-in</h3>
+                    <p>Enjoy our premium, cozy ambiance with family and friends. Impeccable service guaranteed.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shopping-bag service-icon"></i>
+                    <h3 class="service-title">Takeaway</h3>
+                    <p>On the go? Grab your favorite meals packaged securely to enjoy wherever you are.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-motorcycle service-icon"></i>
+                    <h3 class="service-title">No-contact Delivery</h3>
+                    <p>Fast, safe, and hygienic delivery straight to your doorstep in Varanasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section class="section section-light">
+        <div class="container fade-up">
+            <div class="text-center">
+                <h4 class="text-gold">Signature Flavours</h4>
+                <h2>Menu Highlights</h2>
+                <p>A glimpse into our most loved dishes. Crafted for perfection.</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Highlight 1 -->
+                <div class="menu-item">
+                    <div class="popular-tag">Must Try</div>
+                    <div class="menu-img-wrap">
+                        <img src="assets/images/chilli_mushroom.png" alt="Chilli Mushroom Dry">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Chilli Mushroom Dry</h3>
+                            <span class="menu-price">₹220</span>
+                        </div>
+                        <p class="menu-desc">Crispy button mushrooms tossed in a perfectly balanced sweet, spicy, and tangy soy-chilli glaze with bell peppers.</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="menu-item">
+                    <div class="menu-img-wrap">
+                        <img src="assets/images/laccha_paratha.png" alt="Laccha Paratha">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Laccha Paratha</h3>
+                            <span class="menu-price">₹45</span>
+                        </div>
+                        <p class="menu-desc">Multi-layered, flaky, and crispy Indian flatbread, cooked to golden perfection in a tandoor. Pairs best with rich curries.</p>
+                    </div>
+                </div>
+                
+                <!-- Highlight 3 (Placeholder for layout) -->
+                <div class="menu-item">
+                    <div class="menu-img-wrap">
+                        <img src="assets/images/gallery_food1.png" alt="Signature Curry">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-name">Paneer Butter Masala</h3>
+                            <span class="menu-price">₹260</span>
+                        </div>
+                        <p class="menu-desc">Soft paneer cubes simmered in a rich, creamy, and mildly sweet tomato-based gravy. A timeless classic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: var(--spacing-xl);">
+                <a href="menu.html" class="btn btn-outline">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="reviews-stats">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="review-rating">4.8 / 5</div>
+                <p>Based on over 296+ authentic customer reviews</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="review-text">"Nice place, great ambience, budget friendly, fast service, great staff. The Chilli Mushroom is an absolute must-try! Highly recommended for families."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">A</div>
+                        <div class="reviewer-info">
+                            <h5>Amit Kumar</h5>
+                            <span class="google-verified"><i class="fab fa-google"></i> Google Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <p class="review-text">"Amazing experience with delicious food and beautiful ambiance. The staff is very courteous and the service is incredibly fast even on busy days."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">S</div>
+                        <div class="reviewer-info">
+                            <h5>Sneha Singh</h5>
+                            <span class="google-verified"><i class="fab fa-google"></i> Google Review</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section fade-up">
+        <div class="cta-content">
+            <h2>Craving delicious Indian food?</h2>
+            <p style="color: var(--clr-beige); font-size: 1.1rem; margin-bottom: var(--spacing-lg);">Visit Bite & Sip Restaurant today or order online to experience the best flavours in Varanasi.</p>
+            <div class="cta-actions">
+                <a href="menu.html" class="btn btn-primary">Order Online</a>
+                <a href="contact.html" class="btn btn-outline">Reserve a Table</a>
+                <a href="tel:09140662891" class="btn btn-light"><i class="fas fa-phone-alt" style="margin-right: 8px;"></i> Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: var(--spacing-md);">
+                        <span class="logo-main">Bite & Sip</span>
+                    </a>
+                    <p>A top-rated, budget-friendly family restaurant offering authentic Indian flavours, cozy ambiance, and excellent service.</p>
+                    <div style="margin-top: var(--spacing-md);">
+                        <a href="tel:09140662891" style="display:inline-block; margin-right: 15px;"><i class="fas fa-phone-alt text-gold"></i> 091406 62891</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="about.html">About Us</a>
+                    <a href="gallery.html">Gallery</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">Dine-in</a>
+                    <a href="#">Takeaway</a>
+                    <a href="#">No-contact Delivery</a>
+                    <a href="contact.html">Reservations</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <p><i class="far fa-clock text-gold"></i> Monday - Sunday</p>
+                    <p>11:00 AM - 11:00 PM</p>
+                    
+                    <h4 style="margin-top: var(--spacing-lg);">Address</h4>
+                    <p>S 8/441 B, Sudhakar Rd,<br>near Dudh Satti, Pandeypur Chauraha,<br>Pandeypur, DIG Colony,<br>Varanasi, UP 221002</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bite & Sip Restaurant. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
