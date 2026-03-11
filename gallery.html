@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Bite & Sip Restaurant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .page-header {
+            padding: calc(var(--spacing-xxl) * 1.5) 0 var(--spacing-xl);
+            background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.95)), url('assets/images/ambiance.png') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            padding-top: 100%;
+            /* 1:1 Aspect Ratio square grid */
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .gallery-item::after {
+            content: '\f00e';
+            /* FontAwesome zoom-in icon */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--clr-gold);
+            font-size: 2rem;
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Simple Lightbox implementation */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-dark);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--clr-white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .lightbox-close:hover {
+            color: var(--clr-gold);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Bite & Sip</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                <li><a href="contact.html" class="nav-link">Location</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container fade-up">
+            <h1 class="text-gold">Our Gallery</h1>
+            <p>A visual taste of our food, ambiance, and the Bite & Sip experience.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container fade-up">
+            <div class="gallery-grid">
+                <!-- Gallery Items -->
+                <div class="gallery-item">
+                    <img src="assets/images/hero_bg.png" alt="Luxurious Table Setting">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/chilli_mushroom.png" alt="Chilli Mushroom Dry">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/laccha_paratha.png" alt="Laccha Paratha">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/ambiance.png" alt="Restaurant Interior">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/gallery_food1.png" alt="Signature Curry">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/gallery_staff.png" alt="Friendly Staff Serving">
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: var(--spacing-xl);">
+                <p class="text-muted">Follow us on social media for more delicious updates.</p>
+                <a href="#" class="btn btn-outline" style="margin-top: 10px;"><i class="fab fa-instagram"
+                        style="margin-right: 8px;"></i> @biteandsip_varanasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="Gallery Image Zoomed">
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: var(--spacing-md);">
+                        <span class="logo-main">Bite & Sip</span>
+                    </a>
+                    <p>A top-rated, budget-friendly family restaurant offering authentic Indian flavours, cozy ambiance,
+                        and excellent service.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="about.html">About Us</a>
+                    <a href="gallery.html">Gallery</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">Dine-in</a>
+                    <a href="#">Takeaway</a>
+                    <a href="#">No-contact Delivery</a>
+                    <a href="contact.html">Reservations</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <p><i class="far fa-clock text-gold"></i> Monday - Sunday</p>
+                    <p>11:00 AM - 11:00 PM</p>
+
+                    <h4 style="margin-top: var(--spacing-lg);">Address</h4>
+                    <p>S 8/441 B, Sudhakar Rd,<br>near Dudh Satti, Pandeypur Chauraha,<br>Pandeypur, DIG
+                        Colony,<br>Varanasi, UP 221002</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bite & Sip Restaurant. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Lightbox Script for Gallery Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const imgSrc = item.querySelector('img').src;
+                    lightboxImg.src = imgSrc;
+                    lightbox.classList.add('active');
+                    // Prevent background scrolling
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+                setTimeout(() => { lightboxImg.src = ''; }, 300); // clear after fade out
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            };
+
+            lightboxClose.addEventListener('click', closeLightbox);
+
+            // Close on background click
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Close with escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
